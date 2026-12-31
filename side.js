@@ -11,7 +11,9 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
 
 /* Kilden leses bare fra adressen idet skjemaet sendes. Ingenting lagres i nettleseren (ekomloven § 3-15). */
-var P=new URLSearchParams(location.search);
+var P=new URLSearchParams(location.search),KILDE=['utm_source','utm_medium','utm_campaign','gclid'].filter(function(k){return P.get(k);});
+/* Kilden følger med i adressen når noen klikker videre på siden. */
+if(KILDE.length)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var u=new URL(a.href);KILDE.forEach(function(k){u.searchParams.set(k,P.get(k));});a.href=u.pathname+u.search+u.hash;},true);
 
 /* ---- veiviser ---- */
 var form=$('leadForm');

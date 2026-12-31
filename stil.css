@@ -291,7 +291,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .nav details div{position:absolute;right:0;top:54px;z-index:50;background:#fff;border:1px solid var(--line);border-radius:var(--rs);box-shadow:var(--sh);min-width:230px;padding:8px}
 .nav details div a{display:block;padding:12px 14px;font-weight:600}
 @media(max-width:900px){.nav nav{display:none}.nav details{display:block}}
-.hero{background:var(--dark) url('/img/hero.jpg') center/cover no-repeat}
+.hero{background:var(--dark) var(--b,url(/img/hero.webp)) center/cover no-repeat}
 .hero::before{background:linear-gradient(100deg,rgba(var(--rgb),.9) 0%,rgba(var(--rgb),.74) 38%,rgba(var(--rgb),.3) 68%,rgba(var(--rgb),.12) 100%)}
 .hero h1{text-shadow:none}
 .hero .under{color:rgba(255,255,255,.92);font-size:1.06rem;font-weight:500;margin:-6px 0 20px;max-width:46ch}
@@ -369,7 +369,7 @@ td:nth-child(n+2){font-variant-numeric:tabular-nums}
 .tilbud b{display:block;font-size:1.5rem;font-weight:800;line-height:1.1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:480px){.section{padding:40px 0}.wrap{padding:0 18px}.formcard{padding:20px 16px 16px}}
-@media(max-width:900px){.hero::before{background:rgba(var(--rgb),.76)}}
+@media(max-width:900px){.hero{background-image:var(--m,url(/img/hero-s.webp))}.hero::before{background:rgba(var(--rgb),.76)}}
 .s-media img{height:auto;aspect-ratio:4/3;max-height:none}
 @media(max-width:620px){table{font-size:.8rem}th{font-size:.75rem}th,td{padding:10px 7px}.mini{padding:24px 20px}.mini .cta{padding:15px 22px;width:100%}}
 
