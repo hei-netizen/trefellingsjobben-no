@@ -11,9 +11,20 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
 
 /* Kilden leses bare fra adressen idet skjemaet sendes. Ingenting lagres i nettleseren (ekomloven § 3-15). */
-var P=new URLSearchParams(location.search),KILDE=['utm_source','utm_medium','utm_campaign','gclid'].filter(function(k){return P.get(k);});
+var P=new URLSearchParams(location.search),KILDE=['utm_source','utm_medium','utm_campaign','gclid','gbraid','wbraid'].filter(function(k){return P.get(k);});
 /* Kilden følger med i adressen når noen klikker videre på siden. */
 if(KILDE.length)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var u=new URL(a.href);KILDE.forEach(function(k){u.searchParams.set(k,P.get(k));});a.href=u.pathname+u.search+u.hash;},true);
+
+/* ---- telling: bare summer per dag, ingen ID, ingenting lagres i nettleseren ---- */
+var talt={},T=B.teller||'';
+function tell(h,k){if(!T||talt[h]||location.hostname.replace(/^www\./,'')!==SITE||navigator.webdriver)return;talt[h]=1;
+  try{fetch(T,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:B.nokkel},body:JSON.stringify({p_side:SITE,p_sti:location.pathname,p_hendelse:h,p_kilde:k||kilde(),p_enhet:innerWidth<761?'mobil':'pc'})}).catch(function(){});}catch(e){}}
+function kilde(){var r='';try{r=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(e){}
+  if(P.get('gclid')||P.get('gbraid')||P.get('wbraid')||P.get('utm_medium')==='cpc')return 'annonse';
+  if(r===SITE)return 'intern';if(!r)return P.get('utm_source')==='chatgpt.com'?'ai':'direkte';
+  return /chatgpt|openai|perplexity|claude\.ai|gemini|copilot/.test(r)?'ai':/(^|\.)google\./.test(r)?'google':/bing\./.test(r)?'bing':/arcads\.no|victorskretteberg/.test(r)?'arcads':/facebook|instagram|linkedin|lnkd|t\.co/.test(r)?'sosialt':'annet';}
+tell('visning');var REF='';try{REF=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(e){}if(REF!==SITE)tell('besok');
+if(/^\/takk(-bedrift)?\/$/.test(location.pathname)&&hent(LEAD)&&!hent('talt_'+SITE)){sett('talt_'+SITE,'1');tell((hent(LEAD)==='bedrift'?'bedrift':'kunde')+'_sendt');}
 
 /* ---- veiviser ---- */
 var form=$('leadForm');
@@ -34,8 +45,8 @@ if(form){(function(){
   function ferdig(st){return [].every.call(st.querySelectorAll('.qual'),function(q){return !!form.elements[q.dataset.key].value;});}
   function merk(g,v){g.querySelectorAll('.opt').forEach(function(b){var on=b.textContent===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
   form.querySelectorAll('.qual').forEach(function(g){var k=g.dataset.key;merk(g,'');
-    g.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){form.elements[k].value=b.textContent;merk(g,b.textContent);lagre();
-      if(ferdig(g.closest('.wstep')))setTimeout(function(){vis(cur+1);lagre();opp();},230);});});});
+    g.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){form.elements[k].value=b.textContent;tell(type+'_start');merk(g,b.textContent);lagre();
+      if(ferdig(g.closest('.wstep')))setTimeout(function(){vis(cur+1);lagre();opp();if(cur)tell(type+'_steg'+(cur+1));},230);});});});
   back.addEventListener('click',function(){vis(cur-1);lagre();opp();});
   form.addEventListener('input',lagre);
   var o=les();valg.forEach(function(k){if(o[k]){form.elements[k].value=o[k];merk(form.querySelector('[data-key="'+k+'"]'),o[k]);}});
@@ -61,7 +72,7 @@ if(form){(function(){
     if(f.firma_url&&f.firma_url.value){location.href=takk;return;}
     if(!WEBHOOK){err.textContent='Forhåndsvisning. Skjemaet er ikke koblet på ennå.';err.style.display='block';window.__sisteLead=d.toString();return;}
     $('leadBtn').disabled=true;
-    fetch(WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,body:d}).then(function(){sett(LEAD,type);fjern(MINNE);location.href=takk;})
+    fetch(WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,body:d}).then(function(){fjern('talt_'+SITE);sett(LEAD,type);fjern(MINNE);location.href=takk;})
       .catch(function(){$('leadBtn').disabled=false;err.textContent='Noe gikk galt. Prøv en gang til.';err.style.display='block';});
   });
 })();}
