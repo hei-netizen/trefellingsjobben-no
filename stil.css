@@ -363,7 +363,7 @@ td:nth-child(n+2){font-variant-numeric:tabular-nums}
 @media(max-width:760px){.footer .kol{grid-template-columns:1fr 1fr}.footer .kol>div:first-child{grid-column:1/-1}}
 .field textarea{flex:1;width:100%;padding:11px 13px;border:0;background:transparent;font-family:var(--mont);font-size:16px;color:var(--ink);resize:vertical;min-height:70px}
 .field textarea:focus{outline:none}
-.to{display:grid;grid-template-columns:1fr 1fr;gap:10px}.to>*{min-width:0}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:10px}.to>*{min-width:0}@media(max-width:600px){.to.smal{grid-template-columns:1fr;gap:0}}.valgfri{font-weight:500;opacity:.7}
 .tilbud{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
 .tilbud div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--rs);padding:14px 18px;color:#fff;font-weight:600;font-size:.92rem;flex:1 1 130px}
 .tilbud b{display:block;font-size:1.5rem;font-weight:800;line-height:1.1}

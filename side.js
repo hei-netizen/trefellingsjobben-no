@@ -30,12 +30,13 @@ if(form){(function(){
     bar.style.width=Math.round((cur+1)/steps.length*100)+'%';txt.textContent=(cur+1)+' av '+steps.length;
     back.style.display=cur>0?'block':'none';
     if(cur===steps.length-1){sum.innerHTML='';valg.forEach(function(k){if(form.elements[k].value){var b=document.createElement('b');b.textContent=form.elements[k].value;sum.appendChild(b);}});}}
+  function opp(){var k=$('skjema');if(k.getBoundingClientRect().top<0)rull(k);} /* toppen av steget skal alltid synes */
   function ferdig(st){return [].every.call(st.querySelectorAll('.qual'),function(q){return !!form.elements[q.dataset.key].value;});}
   function merk(g,v){g.querySelectorAll('.opt').forEach(function(b){var on=b.textContent===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
   form.querySelectorAll('.qual').forEach(function(g){var k=g.dataset.key;merk(g,'');
     g.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){form.elements[k].value=b.textContent;merk(g,b.textContent);lagre();
-      if(ferdig(g.closest('.wstep')))setTimeout(function(){vis(cur+1);lagre();},230);});});});
-  back.addEventListener('click',function(){vis(cur-1);lagre();});
+      if(ferdig(g.closest('.wstep')))setTimeout(function(){vis(cur+1);lagre();opp();},230);});});});
+  back.addEventListener('click',function(){vis(cur-1);lagre();opp();});
   form.addEventListener('input',lagre);
   var o=les();valg.forEach(function(k){if(o[k]){form.elements[k].value=o[k];merk(form.querySelector('[data-key="'+k+'"]'),o[k]);}});
   felt.forEach(function(k){if(o[k])form.elements[k].value=o[k];});vis(o.steg||0);
